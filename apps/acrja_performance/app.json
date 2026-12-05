@@ -2,7 +2,7 @@
   "id": "acrja_performance",
   "title": "ACR Performance",
   "description": "ACR Automobile's performance app for tuned BMWs with iDrive 7 or iDrive 8. Live gauges you lay out yourself, with the engine's boost, fuel pressure, AFR, knock and misfires. Drag times from 60 ft to the 1/4 mile, and dyno pulls you can compare map against map. Switch BM3 or MHD maps from the screen. Car health keeps an eye on the engine: fault codes, service and spark plugs, how each map treats the engine, and a health report you can save or share. Valet mode locks the car to safe limits with a PIN and records the drive. Includes a data logger with USB export. Activated per car by ACR Automobile.",
-  "version": "0.13.34",
+  "version": "0.13.36",
   "vendor": "acrgroupja",
   "loggingId": "OAB1",
   "iconGlyph": "gauge",
@@ -101,6 +101,68 @@
   ],
   "settings": [
     {
+      "key": "demo",
+      "label": "Demo data",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "Auto · until the car answers"
+        ],
+        [
+          "on",
+          "On · demo values everywhere"
+        ],
+        [
+          "off",
+          "Off · the car's values only"
+        ]
+      ]
+    },
+    {
+      "key": "theme",
+      "label": "Colour theme",
+      "type": "choice",
+      "default": "acr_signature",
+      "options": [
+        [
+          "acr_signature",
+          "ACR Signature"
+        ],
+        [
+          "acr_line",
+          "ACR Silver Line"
+        ],
+        [
+          "acr_edge",
+          "ACR Orange Edge"
+        ],
+        [
+          "acr_night",
+          "ACR Blue Night"
+        ]
+      ],
+      "group": "Display"
+    },
+    {
+      "key": "layout",
+      "label": "Screen layout",
+      "type": "choice",
+      "default": "full",
+      "options": [
+        [
+          "full",
+          "Full screen"
+        ],
+        [
+          "standard",
+          "Standard"
+        ]
+      ],
+      "group": "Display"
+    },
+    {
       "key": "units",
       "label": "Units",
       "type": "choice",
@@ -118,7 +180,8 @@
           "custom",
           "Custom (choose each below)"
         ]
-      ]
+      ],
+      "group": "Display"
     },
     {
       "key": "speedUnit",
@@ -137,7 +200,8 @@
       ],
       "when": {
         "units": "custom"
-      }
+      },
+      "group": "Display"
     },
     {
       "key": "tempUnit",
@@ -156,7 +220,8 @@
       ],
       "when": {
         "units": "custom"
-      }
+      },
+      "group": "Display"
     },
     {
       "key": "powerUnit",
@@ -175,7 +240,8 @@
       ],
       "when": {
         "units": "custom"
-      }
+      },
+      "group": "Display"
     },
     {
       "key": "boostUnit",
@@ -198,7 +264,8 @@
       ],
       "when": {
         "units": "custom"
-      }
+      },
+      "group": "Display"
     },
     {
       "key": "torqueUnit",
@@ -217,7 +284,8 @@
       ],
       "when": {
         "units": "custom"
-      }
+      },
+      "group": "Display"
     },
     {
       "key": "fuelUnit",
@@ -236,7 +304,8 @@
       ],
       "when": {
         "units": "custom"
-      }
+      },
+      "group": "Display"
     },
     {
       "key": "rpmMax",
@@ -250,7 +319,8 @@
         7000,
         8000,
         9000
-      ]
+      ],
+      "group": "Display"
     },
     {
       "key": "redline",
@@ -268,13 +338,87 @@
         7500,
         8000,
         8500
-      ]
+      ],
+      "group": "Display"
     },
     {
       "key": "coldZone",
-      "label": "Rpm gauge: faded yellow from the cold limit to the redline while the oil is cold",
+      "label": "Rpm gauge: faded yellow up to the redline while the oil is cold",
       "type": "bool",
-      "default": true
+      "default": true,
+      "group": "Display"
+    },
+    {
+      "key": "engineData",
+      "label": "Engine unit values (boost, AFR, knock ...)",
+      "type": "choice",
+      "default": "on",
+      "options": [
+        [
+          "on",
+          "Read them (read-only diagnostics)"
+        ],
+        [
+          "off",
+          "Off"
+        ]
+      ],
+      "group": "Engine and tune"
+    },
+    {
+      "key": "engineRate",
+      "label": "Engine values: how often",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "Auto · fast while logging, on Drag and Dyno"
+        ],
+        [
+          "fast",
+          "Fast · the main values only, the rest every 5 s"
+        ],
+        [
+          "balanced",
+          "Balanced · all values in turn"
+        ]
+      ],
+      "group": "Engine and tune"
+    },
+    {
+      "key": "tuner",
+      "label": "Tuning software (map switching)",
+      "type": "choice",
+      "default": "off",
+      "options": [
+        [
+          "off",
+          "Off · nothing is sent to the car (safe)"
+        ],
+        [
+          "bm3",
+          "BM3 (bootmod3) · map, burbles, ASD"
+        ],
+        [
+          "mhd",
+          "MHD · map, Max Cooling"
+        ]
+      ],
+      "group": "Engine and tune"
+    },
+    {
+      "key": "mapPin",
+      "label": "PIN for the Tune page",
+      "type": "bool",
+      "default": false,
+      "when": {
+        "tuner": [
+          "bm3",
+          "mhd"
+        ]
+      },
+      "group": "Engine and tune"
     },
     {
       "key": "stoich",
@@ -302,11 +446,209 @@
           "auto",
           "Auto · from the engine unit's ethanol reading (flex fuel)"
         ]
-      ]
+      ],
+      "group": "Engine and tune"
+    },
+    {
+      "key": "watchBy",
+      "label": "Actual-vs-target tiles: \"Watch from\" uses",
+      "type": "choice",
+      "default": "pedal",
+      "options": [
+        [
+          "pedal",
+          "Accelerator pedal (the car)"
+        ],
+        [
+          "throttle",
+          "Throttle plate (engine unit)"
+        ]
+      ],
+      "group": "Engine and tune"
+    },
+    {
+      "key": "rollout",
+      "label": "One-foot rollout (as a strip's timer)",
+      "type": "bool",
+      "default": true,
+      "group": "Drag and Practice"
+    },
+    {
+      "key": "dragSlope",
+      "label": "Downhill limit for best times",
+      "type": "choice",
+      "default": "2",
+      "options": [
+        [
+          "1",
+          "1 %"
+        ],
+        [
+          "2",
+          "2 % (as Dragy)"
+        ],
+        [
+          "off",
+          "Off (runs not judged)"
+        ]
+      ],
+      "group": "Drag and Practice"
+    },
+    {
+      "key": "dragAir",
+      "label": "Outside air with each run",
+      "type": "choice",
+      "default": "show",
+      "options": [
+        [
+          "show",
+          "Show"
+        ],
+        [
+          "sae",
+          "Show, times corrected to standard air (SAE J1349)"
+        ],
+        [
+          "off",
+          "Off"
+        ]
+      ],
+      "group": "Drag and Practice"
+    },
+    {
+      "key": "dragFlat",
+      "label": "Times corrected to a flat road",
+      "type": "bool",
+      "default": false,
+      "group": "Drag and Practice"
+    },
+    {
+      "key": "treeType",
+      "label": "Practice: tree",
+      "type": "choice",
+      "default": "pro",
+      "options": [
+        [
+          "pro",
+          "Pro (green 0.4 s after the ambers)"
+        ],
+        [
+          "sportsman",
+          "Sportsman (ambers 0.5 s apart)"
+        ]
+      ],
+      "group": "Drag and Practice"
+    },
+    {
+      "key": "treeDelay",
+      "label": "Practice: wait after staging",
+      "type": "choice",
+      "default": "normal",
+      "options": [
+        [
+          "short",
+          "Short (random 0.6-1.6 s)"
+        ],
+        [
+          "normal",
+          "Normal (random 1.5-3 s)"
+        ],
+        [
+          "long",
+          "Long (random 3-5 s)"
+        ]
+      ],
+      "group": "Drag and Practice"
+    },
+    {
+      "key": "logUnits",
+      "label": "Log file units",
+      "type": "choice",
+      "default": "metric",
+      "options": [
+        [
+          "metric",
+          "Metric (one format for every file)"
+        ],
+        [
+          "screen",
+          "Same as the screen"
+        ]
+      ],
+      "group": "Logging"
+    },
+    {
+      "key": "logRate",
+      "label": "Log rate",
+      "type": "number",
+      "unit": "Hz",
+      "default": 10,
+      "markDefault": true,
+      "steps": [
+        1,
+        2,
+        5,
+        10,
+        20
+      ],
+      "group": "Logging"
+    },
+    {
+      "key": "autoLog",
+      "label": "Start logging by itself",
+      "type": "choice",
+      "default": "off",
+      "options": [
+        [
+          "off",
+          "Off (Start log button)"
+        ],
+        [
+          "engine",
+          "When the engine runs"
+        ],
+        [
+          "moving",
+          "When the car moves"
+        ],
+        [
+          "runs",
+          "During drag runs and dyno pulls"
+        ]
+      ],
+      "group": "Logging"
+    },
+    {
+      "key": "maxFiles",
+      "label": "Log files to keep",
+      "type": "number",
+      "default": 20,
+      "steps": [
+        5,
+        10,
+        20,
+        50,
+        100
+      ],
+      "group": "Logging"
+    },
+    {
+      "key": "logDemo",
+      "label": "Log demo data too",
+      "type": "bool",
+      "default": false,
+      "group": "Logging"
+    },
+    {
+      "key": "lastMinute",
+      "label": "Save the last minute on a knock or misfire warning (no log running)",
+      "type": "bool",
+      "default": false,
+      "group": "Logging"
     },
     {
       "key": "blendTarget",
-      "label": "Fuel quality > Blend: target ethanol",
+      "label": "Target ethanol",
       "type": "number",
       "unit": "%",
       "default": 30,
@@ -323,11 +665,12 @@
         60,
         70,
         85
-      ]
+      ],
+      "group": "Fuel blend (E85)"
     },
     {
       "key": "blendE85",
-      "label": "Fuel quality > Blend: ethanol in the station's E85",
+      "label": "Ethanol in the station's E85",
       "type": "number",
       "unit": "%",
       "default": 85,
@@ -343,11 +686,12 @@
         90,
         95,
         100
-      ]
+      ],
+      "group": "Fuel blend (E85)"
     },
     {
       "key": "blendPump",
-      "label": "Fuel quality > Blend: ethanol in the pump fuel",
+      "label": "Ethanol in the pump fuel",
       "type": "choice",
       "default": "10",
       "options": [
@@ -367,11 +711,12 @@
           "15",
           "E15"
         ]
-      ]
+      ],
+      "group": "Fuel blend (E85)"
     },
     {
       "key": "blendTank",
-      "label": "Fuel quality > Blend: fuel tank size",
+      "label": "Fuel tank size",
       "type": "number",
       "unit": "l",
       "default": 60,
@@ -396,31 +741,215 @@
         85,
         90,
         100
-      ]
+      ],
+      "group": "Fuel blend (E85)"
     },
     {
-      "key": "blendNow",
-      "label": "Ethanol in the tank now (without the engine unit's reading)",
+      "key": "oilKm",
+      "label": "Engine oil interval",
       "type": "number",
-      "unit": "%",
-      "default": 10,
-      "hidden": true
+      "unit": "km",
+      "default": 7500,
+      "labels": {
+        "0": "Off"
+      },
+      "steps": [
+        0,
+        5000,
+        6000,
+        7500,
+        10000,
+        12000,
+        15000
+      ],
+      "group": "Service intervals"
     },
     {
-      "key": "watchBy",
-      "label": "Actual-vs-target tiles: \"Watch from\" uses",
+      "key": "oilMonths",
+      "label": "Engine oil time limit",
+      "type": "number",
+      "unit": "months",
+      "default": 12,
+      "labels": {
+        "0": "Off"
+      },
+      "steps": [
+        0,
+        6,
+        9,
+        12,
+        18,
+        24
+      ],
+      "group": "Service intervals"
+    },
+    {
+      "key": "plugKm",
+      "label": "Spark plug interval",
+      "type": "number",
+      "unit": "km",
+      "default": 30000,
+      "labels": {
+        "0": "Off"
+      },
+      "steps": [
+        0,
+        20000,
+        25000,
+        30000,
+        40000,
+        50000,
+        60000
+      ],
+      "group": "Service intervals"
+    },
+    {
+      "key": "gearboxKm",
+      "label": "Gearbox oil interval",
+      "type": "number",
+      "unit": "km",
+      "default": 60000,
+      "labels": {
+        "0": "Off"
+      },
+      "steps": [
+        0,
+        30000,
+        40000,
+        50000,
+        60000,
+        80000,
+        100000
+      ],
+      "group": "Service intervals"
+    },
+    {
+      "key": "brakeFluidMonths",
+      "label": "Brake fluid interval",
+      "type": "number",
+      "unit": "months",
+      "default": 12,
+      "labels": {
+        "0": "Off"
+      },
+      "steps": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        36
+      ],
+      "group": "Service intervals"
+    },
+    {
+      "key": "valetKmh",
+      "label": "Speed limit",
+      "type": "number",
+      "unit": "km/h",
+      "default": 80,
+      "steps": [
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120
+      ],
+      "group": "Valet mode"
+    },
+    {
+      "key": "valetRpm",
+      "label": "Rpm limit",
+      "type": "number",
+      "unit": "rpm",
+      "default": 4000,
+      "steps": [
+        3000,
+        3500,
+        4000,
+        4500,
+        5000
+      ],
+      "group": "Valet mode"
+    },
+    {
+      "key": "valetMap",
+      "label": "Tune map",
       "type": "choice",
-      "default": "pedal",
+      "default": 1,
       "options": [
         [
-          "pedal",
-          "Accelerator pedal (the car)"
+          1,
+          "Map 1"
         ],
         [
-          "throttle",
-          "Throttle plate (engine unit)"
+          2,
+          "Map 2"
+        ],
+        [
+          3,
+          "Map 3"
+        ],
+        [
+          4,
+          "Map 4"
+        ],
+        [
+          "keep",
+          "Leave as it is"
         ]
-      ]
+      ],
+      "when": {
+        "tuner": [
+          "bm3",
+          "mhd"
+        ]
+      },
+      "group": "Valet mode"
+    },
+    {
+      "key": "xdrive",
+      "label": "xDrive off switch",
+      "type": "choice",
+      "default": "off",
+      "options": [
+        [
+          "off",
+          "Off · nothing is sent (safe)"
+        ],
+        [
+          "on",
+          "On · xDrive page: xDrive off until the ignition is switched off"
+        ]
+      ],
+      "group": "xDrive (experimental)"
+    },
+    {
+      "key": "xdriveWheel",
+      "label": "Cancel hold 4 s",
+      "type": "choice",
+      "default": "off",
+      "options": [
+        [
+          "off",
+          "Off · the steering wheel is not read"
+        ],
+        [
+          "learn",
+          "Learn · hold Cancel 3 s, release"
+        ],
+        [
+          "on",
+          "On · hold Cancel 4 s: xDrive off / on"
+        ]
+      ],
+      "when": {
+        "xdrive": "on"
+      },
+      "group": "xDrive (experimental)"
     },
     {
       "key": "clusterWarn",
@@ -440,7 +969,33 @@
           "off",
           "Off · the banner in the app only"
         ]
-      ]
+      ],
+      "group": "Advanced"
+    },
+    {
+      "key": "renderer",
+      "label": "Renderer",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "GPU 60 fps (default)"
+        ],
+        [
+          "software",
+          "Software"
+        ]
+      ],
+      "group": "Advanced"
+    },
+    {
+      "key": "blendNow",
+      "label": "Ethanol in the tank now (without the engine unit's reading)",
+      "type": "number",
+      "unit": "%",
+      "default": 10,
+      "hidden": true
     },
     {
       "key": "warnRules",
@@ -478,520 +1033,11 @@
       "hidden": true
     },
     {
-      "key": "engineData",
-      "label": "Engine unit values (boost, AFR, knock ...)",
-      "type": "choice",
-      "default": "on",
-      "options": [
-        [
-          "on",
-          "Read them (read-only diagnostics)"
-        ],
-        [
-          "off",
-          "Off"
-        ]
-      ]
-    },
-    {
-      "key": "engineRate",
-      "label": "Engine values: how often",
-      "type": "choice",
-      "default": "auto",
-      "options": [
-        [
-          "auto",
-          "Auto · fast while logging, on Drag and Dyno"
-        ],
-        [
-          "fast",
-          "Fast · the main values only, the rest every 5 s"
-        ],
-        [
-          "balanced",
-          "Balanced · all values in turn"
-        ]
-      ]
-    },
-    {
-      "key": "tuner",
-      "label": "Tuning software (map switching)",
-      "type": "choice",
-      "default": "off",
-      "options": [
-        [
-          "off",
-          "Off · nothing is sent to the car (safe)"
-        ],
-        [
-          "bm3",
-          "BM3 (bootmod3) · map, burbles, ASD"
-        ],
-        [
-          "mhd",
-          "MHD · map, Max Cooling"
-        ]
-      ]
-    },
-    {
-      "key": "mapPin",
-      "label": "PIN for the Tune page",
-      "type": "bool",
-      "default": false,
-      "when": {
-        "tuner": [
-          "bm3",
-          "mhd"
-        ]
-      }
-    },
-    {
       "key": "mapPinCode",
       "label": "Tune page PIN",
       "type": "object",
       "default": {},
       "hidden": true
-    },
-    {
-      "key": "xdrive",
-      "label": "xDrive off switch (experimental)",
-      "type": "choice",
-      "default": "off",
-      "options": [
-        [
-          "off",
-          "Off · nothing is sent (safe)"
-        ],
-        [
-          "on",
-          "On · xDrive page: xDrive off until the ignition is switched off"
-        ]
-      ]
-    },
-    {
-      "key": "xdriveWheel",
-      "label": "xDrive: Cancel hold 4 s (experimental)",
-      "type": "choice",
-      "default": "off",
-      "options": [
-        [
-          "off",
-          "Off · the steering wheel is not read"
-        ],
-        [
-          "learn",
-          "Learn · hold Cancel 3 s, release"
-        ],
-        [
-          "on",
-          "On · hold Cancel 4 s: xDrive off / on"
-        ]
-      ],
-      "when": {
-        "xdrive": "on"
-      }
-    },
-    {
-      "key": "rollout",
-      "label": "Drag: one-foot rollout (as a strip's timer)",
-      "type": "bool",
-      "default": true
-    },
-    {
-      "key": "dragSlope",
-      "label": "Drag: downhill limit for best times",
-      "type": "choice",
-      "default": "2",
-      "options": [
-        [
-          "1",
-          "1 %"
-        ],
-        [
-          "2",
-          "2 % (as Dragy)"
-        ],
-        [
-          "off",
-          "Off (runs not judged)"
-        ]
-      ]
-    },
-    {
-      "key": "dragAir",
-      "label": "Drag: outside air with each run",
-      "type": "choice",
-      "default": "show",
-      "options": [
-        [
-          "show",
-          "Show"
-        ],
-        [
-          "sae",
-          "Show, times corrected to standard air (SAE J1349)"
-        ],
-        [
-          "off",
-          "Off"
-        ]
-      ]
-    },
-    {
-      "key": "dragFlat",
-      "label": "Drag: times corrected to a flat road",
-      "type": "bool",
-      "default": false
-    },
-    {
-      "key": "treeType",
-      "label": "Practice: tree",
-      "type": "choice",
-      "default": "pro",
-      "options": [
-        [
-          "pro",
-          "Pro (green 0.4 s after the ambers)"
-        ],
-        [
-          "sportsman",
-          "Sportsman (ambers 0.5 s apart)"
-        ]
-      ]
-    },
-    {
-      "key": "treeDelay",
-      "label": "Practice: wait after staging",
-      "type": "choice",
-      "default": "normal",
-      "options": [
-        [
-          "short",
-          "Short (random 0.6-1.6 s)"
-        ],
-        [
-          "normal",
-          "Normal (random 1.5-3 s)"
-        ],
-        [
-          "long",
-          "Long (random 3-5 s)"
-        ]
-      ]
-    },
-    {
-      "key": "logUnits",
-      "label": "Log file units",
-      "type": "choice",
-      "default": "metric",
-      "options": [
-        [
-          "metric",
-          "Metric (one format for every file)"
-        ],
-        [
-          "screen",
-          "Same as the screen"
-        ]
-      ]
-    },
-    {
-      "key": "logRate",
-      "label": "Log rate",
-      "type": "number",
-      "unit": "Hz",
-      "default": 10,
-      "markDefault": true,
-      "steps": [
-        1,
-        2,
-        5,
-        10,
-        20
-      ]
-    },
-    {
-      "key": "autoLog",
-      "label": "Start logging by itself",
-      "type": "choice",
-      "default": "off",
-      "options": [
-        [
-          "off",
-          "Off (Start log button)"
-        ],
-        [
-          "engine",
-          "When the engine runs"
-        ],
-        [
-          "moving",
-          "When the car moves"
-        ],
-        [
-          "runs",
-          "During drag runs and dyno pulls"
-        ]
-      ]
-    },
-    {
-      "key": "maxFiles",
-      "label": "Log files to keep",
-      "type": "number",
-      "default": 20,
-      "steps": [
-        5,
-        10,
-        20,
-        50,
-        100
-      ]
-    },
-    {
-      "key": "logDemo",
-      "label": "Log demo data too",
-      "type": "bool",
-      "default": false
-    },
-    {
-      "key": "oilKm",
-      "label": "Engine oil interval (tuned)",
-      "type": "number",
-      "unit": "km",
-      "default": 7500,
-      "labels": {
-        "0": "Off"
-      },
-      "steps": [
-        0,
-        5000,
-        6000,
-        7500,
-        10000,
-        12000,
-        15000
-      ]
-    },
-    {
-      "key": "oilMonths",
-      "label": "Engine oil time limit (tuned)",
-      "type": "number",
-      "unit": "months",
-      "default": 12,
-      "labels": {
-        "0": "Off"
-      },
-      "steps": [
-        0,
-        6,
-        9,
-        12,
-        18,
-        24
-      ]
-    },
-    {
-      "key": "lastMinute",
-      "label": "Save the last minute on a knock or misfire warning (no log running)",
-      "type": "bool",
-      "default": false
-    },
-    {
-      "key": "plugKm",
-      "label": "Spark plug interval (tuned)",
-      "type": "number",
-      "unit": "km",
-      "default": 30000,
-      "labels": {
-        "0": "Off"
-      },
-      "steps": [
-        0,
-        20000,
-        25000,
-        30000,
-        40000,
-        50000,
-        60000
-      ]
-    },
-    {
-      "key": "gearboxKm",
-      "label": "Gearbox oil interval (tuned)",
-      "type": "number",
-      "unit": "km",
-      "default": 60000,
-      "labels": {
-        "0": "Off"
-      },
-      "steps": [
-        0,
-        30000,
-        40000,
-        50000,
-        60000,
-        80000,
-        100000
-      ]
-    },
-    {
-      "key": "brakeFluidMonths",
-      "label": "Brake fluid interval (tuned)",
-      "type": "number",
-      "unit": "months",
-      "default": 12,
-      "labels": {
-        "0": "Off"
-      },
-      "steps": [
-        0,
-        6,
-        12,
-        18,
-        24,
-        36
-      ]
-    },
-    {
-      "key": "valetKmh",
-      "label": "Valet mode: speed limit",
-      "type": "number",
-      "unit": "km/h",
-      "default": 80,
-      "steps": [
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        110,
-        120
-      ]
-    },
-    {
-      "key": "valetRpm",
-      "label": "Valet mode: rpm limit",
-      "type": "number",
-      "unit": "rpm",
-      "default": 4000,
-      "steps": [
-        3000,
-        3500,
-        4000,
-        4500,
-        5000
-      ]
-    },
-    {
-      "key": "valetMap",
-      "label": "Valet mode: tune map",
-      "type": "choice",
-      "default": 1,
-      "options": [
-        [
-          1,
-          "Map 1"
-        ],
-        [
-          2,
-          "Map 2"
-        ],
-        [
-          3,
-          "Map 3"
-        ],
-        [
-          4,
-          "Map 4"
-        ],
-        [
-          "keep",
-          "Leave as it is"
-        ]
-      ],
-      "when": {
-        "tuner": [
-          "bm3",
-          "mhd"
-        ]
-      }
-    },
-    {
-      "key": "theme",
-      "label": "Colour theme",
-      "type": "choice",
-      "default": "acr_signature",
-      "options": [
-        [
-          "acr_signature",
-          "ACR Signature"
-        ],
-        [
-          "acr_line",
-          "ACR Silver Line"
-        ],
-        [
-          "acr_edge",
-          "ACR Orange Edge"
-        ],
-        [
-          "acr_night",
-          "ACR Blue Night"
-        ]
-      ]
-    },
-    {
-      "key": "layout",
-      "label": "Screen layout",
-      "type": "choice",
-      "default": "full",
-      "options": [
-        [
-          "full",
-          "Full screen"
-        ],
-        [
-          "standard",
-          "Standard"
-        ]
-      ]
-    },
-    {
-      "key": "renderer",
-      "label": "Renderer",
-      "type": "choice",
-      "default": "auto",
-      "options": [
-        [
-          "auto",
-          "GPU 60 fps (default)"
-        ],
-        [
-          "software",
-          "Software"
-        ]
-      ]
-    },
-    {
-      "key": "demo",
-      "label": "Demo data",
-      "type": "choice",
-      "default": "auto",
-      "options": [
-        [
-          "auto",
-          "Auto"
-        ],
-        [
-          "on",
-          "Always"
-        ],
-        [
-          "off",
-          "Never"
-        ]
-      ]
     }
   ],
   "config": {
