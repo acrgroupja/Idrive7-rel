@@ -85,6 +85,8 @@ class ReadOnlyDiag {
     }
 
     async init() { await LINKS.get(this).init(); return this; }
+    /** (ACR) the sleep guard watched again after the head unit slept (Diag.rewatch) */
+    rewatch() { LINKS.get(this).rewatch(); }
     get ready() { return !!LINKS.get(this).p; }
     get available() { return LINKS.get(this).available; }
     get error() { return LINKS.get(this).error; }

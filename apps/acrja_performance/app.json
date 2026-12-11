@@ -2,7 +2,7 @@
   "id": "acrja_performance",
   "title": "ACR Performance",
   "description": "ACR Automobile's performance app for tuned BMWs with iDrive 7 or iDrive 8. Live gauges you lay out yourself, with the engine's boost, fuel pressure, AFR, knock and misfires. Drag times from 60 ft to the 1/4 mile, and dyno pulls you can compare map against map. Switch BM3 or MHD maps from the screen. Car health keeps an eye on the engine: fault codes, service and spark plugs, how each map treats the engine, and a health report you can save or share. Valet mode locks the car to safe limits with a PIN and records the drive. Includes a data logger with USB export. Activated per car by ACR Automobile.",
-  "version": "0.13.36",
+  "version": "0.13.38",
   "vendor": "acrgroupja",
   "loggingId": "OAB1",
   "iconGlyph": "gauge",
@@ -52,9 +52,12 @@
       "statusRangeTankStatus": "rs"
     },
     "de.bmw.infrastructure.VehicleCondition": {
-      "_optional": "xDrive page: ignition on / READY (the DSC's conditions)",
-      "VehicleCondition": "s"
+      "_optional": "xDrive page: ignition on / READY (the DSC's conditions); the car locked and left: the diagnostic link sends nothing, so it can sleep (kit/runtime/condition.js)",
+      "VehicleCondition": "s",
+      "vehicleConditionNoCrc": "s"
     },
+    "de.bmw.powertrain.Powertrain": {"_optional": "the gear the cluster shows (a manual's only one, upstream issue #301)", "dataDisplayGearboxSecure": "s"},
+    "de.bmw.infotainment.displaydataserver.DisplayDataServer": {"_optional": "the gear in the cluster's display data (a G8x manual's, upstream issue #301)", "functionalLibraryData": "rs"},
     "de.bmw.infotainment.vehicle.Vehicle": {
       "_optional": "the car's display units; tyre pressures / temperatures are then guessed from their values",
       "statusNewCurrentUnitsStatusExt": "rs"
@@ -465,6 +468,23 @@
         ]
       ],
       "group": "Engine and tune"
+    },
+    {
+      "key": "dragArm",
+      "label": "Arming the timer",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "Automatic · when the car has stood 1 s"
+        ],
+        [
+          "manual",
+          "Manual · press Arm on the Drag page"
+        ]
+      ],
+      "group": "Drag and Practice"
     },
     {
       "key": "rollout",
