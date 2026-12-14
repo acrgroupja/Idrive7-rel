@@ -2,7 +2,7 @@
   "id": "acrja_performance",
   "title": "ACR Performance",
   "description": "ACR Automobile's performance app for tuned BMWs with iDrive 7 or iDrive 8. Live gauges you lay out yourself, with the engine's boost, fuel pressure, AFR, knock and misfires. Drag times from 60 ft to the 1/4 mile, and dyno pulls you can compare map against map. Switch BM3 or MHD maps from the screen. Car health keeps an eye on the engine: fault codes, service and spark plugs, how each map treats the engine, and a health report you can save or share. Valet mode locks the car to safe limits with a PIN and records the drive. Includes a data logger with USB export. Activated per car by ACR Automobile.",
-  "version": "0.13.38",
+  "version": "0.13.40",
   "vendor": "acrgroupja",
   "loggingId": "OAB1",
   "iconGlyph": "gauge",
@@ -44,7 +44,7 @@
       ]
     },
     "de.bmw.infrastructure.analytics.BasicDataSet": {
-      "_optional": "gearbox oil temperature (when the gearbox unit has none)",
+      "_optional": "gearbox oil temperature (when the gearbox unit has none), and the car's own xDrive split (front / rear)",
       "basicDataSet": "s"
     },
     "de.bmw.infotainment.KombiIF": {
@@ -56,6 +56,7 @@
       "VehicleCondition": "s",
       "vehicleConditionNoCrc": "s"
     },
+    "de.bmw.infotainment.misc.MDrive": {"_optional": "M xDrive's setting (4WD, 4WD Sport, 2WD) on M cars, read only: the xDrive mode tile, the log and the xDrive page", "statusMSystem": "rs"},
     "de.bmw.powertrain.Powertrain": {"_optional": "the gear the cluster shows (a manual's only one, upstream issue #301)", "dataDisplayGearboxSecure": "s"},
     "de.bmw.infotainment.displaydataserver.DisplayDataServer": {"_optional": "the gear in the cluster's display data (a G8x manual's, upstream issue #301)", "functionalLibraryData": "rs"},
     "de.bmw.infotainment.vehicle.Vehicle": {
